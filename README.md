@@ -18,7 +18,7 @@ This project's application simlpy blinks an LED twice on button release and prin
 For demonstration purposes, I will use `nrf52dk/nrf52832` as the target board but this project will work out-of-the-box with any board supported by Zephyr with slight adjustments to the device tree (i.e. modifications to the overlay file in `boards` directory) and possibly the flashing commands as described in Building and Flashing section of the `README.md`.
 
 A simple demonstration on [nrf52DK](https://www.nordicsemi.com/Products/Development-hardware/nRF52-DK) can be seen here:
-![Button-LED Demo](../images/demo.gif "Demo of button press triggering LED blink")
+![Button-LED Demo](./images/demo.gif "Demo of button press triggering LED blink")
 
 This application uses Zephyr's [zbus](https://docs.zephyrproject.org/latest/services/zbus/index.html) to enable interthread communcation between threads responsible for handling the button and LED repectively.
 A button press is registered in an interrupt service routine inside of which a [workqueue thread](https://docs.zephyrproject.org/latest/kernel/services/threads/workqueue.html) is registered which then publishes the button state to zbus.
